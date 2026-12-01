@@ -15,6 +15,7 @@ Obsidian vault (iCloud) ──sync-obsidian-hugo.py──▶ content/posts/*.md 
   - `layouts/_default/index.html` and `layouts/_default/list.html` are copies of the theme files with one change: the list summary is `.Summary | plainify | htmlUnescape | truncate 200`.
   - `layouts/partials/header.html` and `layouts/partials/footer.html` are copies of the theme files with one change each: `{{ partial "social.html" . }}` (Threads/TikTok/YouTube icon links, inline SVG) is inserted right after `.header__inner` and as the first child of `.footer`.
   - `layouts/partials/extended_head.html` (theme hook) loads the Encode Sans Expanded font and holds the `.social` styles.
+  - `layouts/shortcodes/video.html` embeds a self-hosted video: `{{< video src="/videos/x.mp4" poster="/images/x.jpg" >}}` (optional `width`, default `360px`, sized for vertical clips). Files go in `static/videos/`.
   - If you update the theme, apply these changes to the new copies again.
 - To customize the theme, use its hooks first: `extended_head.html` and `extended_footer.html`. Otherwise copy the theme file into `layouts/` at the same path. Leave `themes/terminal/` itself unedited.
 - `themes/terminal/` is plain vendored files, not a git submodule. Updating the theme means re-copying it from upstream.
